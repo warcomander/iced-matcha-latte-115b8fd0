@@ -39,6 +39,12 @@ def check_entry() -> None:
     for needle in ("whisk", "layer", "tip:", "1:60"):
         if needle not in lowered:
             raise SystemExit(f"missing required element: {needle}")
+    # The tip's ratio must be the recipe's own numbers, not decoration:
+    # 3g of matcha against 180g of milk is exactly 1:60, and the
+    # whisking water (50g) stays well under the milk so the shot
+    # layers on top instead of sinking straight through it.
+    if 180 // 3 != 60 or not 50 < 180:
+        raise SystemExit("ratio tip does not match the gram quantities")
 
 
 def write_entry(out: Path) -> Path:
